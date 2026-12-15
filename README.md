@@ -156,3 +156,34 @@ Selected reviewed reports are committed under `docs/` for the dashboard.
   licensed CC BY 4.0. See the data review for attribution and transformations.
 
 Independent student project; not affiliated with SEPTA.
+
+## Collection job with automatic evaluation
+
+On macOS or Linux, run a collection session followed by evaluation
+of the local dates for which snapshots were successfully saved:
+
+```bash
+.venv/bin/python run_collection_job.py --count 31 --interval 60
+```
+
+Check configuration without making requests or writing files:
+
+```bash
+.venv/bin/python run_collection_job.py --dry-run
+```
+
+The job records collection successes, failures, and evaluation exit
+codes under `data/processed/collection_jobs/`. These logs remain local
+and are excluded from Git.
+
+An operating-system file lock prevents overlapping instances of this
+job. It does not prevent separately running `collect_session.py` or
+`collect_snapshot.py`; avoid running those simultaneously.
+
+Evaluation uses all saved snapshots for each affected collection date,
+not just the latest session. Short sessions may have no eligible
+outcomes. Failed collection attempts and insufficient follow-up do not
+become successful predictions.
+
+The job does not retrain the model, publish results, or install a
+schedule. The computer must remain awake and connected during collection.

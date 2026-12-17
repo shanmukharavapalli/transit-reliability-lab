@@ -1,8 +1,12 @@
 # Transit Reliability Lab — Progress Journal
 
-Last updated: November 8, 2026 (America/New_York).
-Owner: Shanmukh Aravapalli. GitHub: shanmukhshannu2008-a11y.
-Repository: https://github.com/shanmukhshannu2008-a11y/transit-reliability-lab
+Last updated: December 17, 2026 (America/New_York).
+Owner: Shanmukh Aravapalli. GitHub: shanmukharavapalli.
+Repository: https://github.com/shanmukharavapalli/transit-reliability-lab
+
+Current working folder: `~/Projects/transit-reliability-lab`. Do not use the
+old Documents checkout. Earlier entries below describe historical states;
+the saved model, dashboard, and historical final test are now complete.
 
 ## Purpose
 
@@ -601,3 +605,85 @@ Public deployment verification pending.
   for future changes informed by these results.
 - The existing demo model remains unchanged; automatic live predictions
   remain disabled.
+
+### 2026-12-16 — Prepared macOS collection scheduling
+
+Read the repository and journal before changes. Confirmed that the expected
+LaunchAgent plist was absent and launchctl could not find its service.
+The Mac's timezone was America/New_York. The Projects checkout has the
+expected GitHub remote and noreply Git email.
+
+Added a reviewed LaunchAgent configuration for 15:00 and 19:00 local time,
+using the existing `.venv` Python, `caffeinate -i`, 31 attempts, and 60-second
+waits. Added a VS Code terminal guide covering duplicate prevention,
+dry-run registration and execution, activation, real-run evidence, and
+disabling/removal. See MACOS_SCHEDULING.md.
+
+The existing evaluator replaces each affected date's generated live report.
+Asked whether this is allowed or whether report versions must be preserved
+before activation. No real collection or evaluation was started here.
+Installation and launchd execution remain pending user-run terminal evidence.
+The prior one-attempt real run and 95 passing tests were reported by the
+owner; they do not establish successful LaunchAgent execution.
+The new plist passed `plutil -lint`, and its exact command with `--dry-run`
+appended completed successfully. `git diff --check` passed. No Python
+application code changed, so the full test suite was not rerun.
+
+Learning: registration, process execution, network collection, and calendar
+triggering are separate checks. Idle-sleep prevention does not wake a closed
+or powered-off Mac. Calendar times follow the Mac timezone; evaluation dates
+are explicitly Eastern.
+
+No model retraining, existing-result changes, Codex automation, or push.
+Next: resolve report preservation, verify installation and execution, then
+prioritize reproducible data setup and broader live evaluation. Plan richer
+models separately, without tuning against the already-scored test dates.
+
+### Scheduling follow-up — LaunchAgent dry run verified
+
+User-provided terminal output confirms the installed agent ran once through
+launchd and exited with code 0. Arguments use the Projects checkout, `.venv`
+Python, `caffeinate -i`, 31 attempts, 60-second waits, and `--dry-run`.
+Both 15:00 and 19:00 calendar triggers are registered. The idle state after
+completion is expected. This verifies launchd execution, not live collection.
+
+Interpreted the user's affirmative reply to the daily-report update question
+as permission to refresh the affected day's generated live report. Raw
+snapshots, models, historical results, and published reports stay preserved.
+Next: user runs activation and an immediate full-session test; record its
+completion evidence before claiming real collection works through launchd.
+
+### 2026-12-17 — Real LaunchAgent execution verified; partial failure explained
+
+Read the local job summaries, stdout, per-run logs, existing evaluation
+reports, and launchctl registration without rerunning collection/evaluation.
+The production agent has both calendar triggers and no `--dry-run`.
+
+- December 16 manual kickstart: 19:50:10–20:31:22 Eastern, 31/31 successes,
+  zero failures, no interruption, evaluation return code 0.
+- December 17 later run: 15:09:40–16:48:04 Eastern, 30/31 successes,
+  one failure, no recorded interruption, evaluation return code 0.
+- Attempt 2 in the later run failed with a DNS resolution error from urlopen.
+  Subsequent collection continued. launchctl reports two runs and last exit
+  code 1, matching the job's policy of nonzero exit after any failed attempt.
+  The earlier successful summary and latest exit code describe different runs.
+- The later start is consistent with a scheduled run, but exact trigger and
+  delayed-start cause were not independently verified.
+
+Coverage limitation: both sessions have gaps over 180 seconds. December 17
+has a roughly 53-minute gap between its first two successful snapshots.
+The logs do not establish the cause; do not claim uninterrupted collection or
+assume caffeinate prevents lid-close/manual sleep.
+
+Read-only inspection of already-generated daily reports: December 16 has
+32 snapshots (including an earlier snapshot) and 10 eligible examples,
+persistence/model MAE both 1.9 minutes. December 17 has 30 snapshots and
+80 eligible examples, persistence MAE 0.5 versus model MAE 0.8875 minutes.
+These small overlapping samples are not independent test sets. No model
+change or live-prediction enablement is justified by this check.
+
+Setup and disabling instructions are documented in MACOS_SCHEDULING.md,
+including how to interpret latest-run exit codes and find collector errors.
+No data/results were rewritten, model trained, schedule duplicated, or push
+performed. Scheduling files and documentation remain uncommitted pending
+the user's normal VS Code commit workflow.

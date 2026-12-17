@@ -1,5 +1,11 @@
 # Historical data feasibility review
 
+For current download and verification instructions, see
+[Reproducible data setup](DATA_SETUP.md) and the
+[pinned data manifest](HISTORICAL_DATA_MANIFEST.json). The dated review below
+preserves what was known at each stage; historical evaluation has since been
+completed, as recorded in PROJECT_JOURNAL.md.
+
 Reviewed November 5, 2026. Decision: exploratory use only; not yet approved
 for a general ten-minute forecast evaluation.
 

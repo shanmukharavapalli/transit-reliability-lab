@@ -687,3 +687,41 @@ including how to interpret latest-run exit codes and find collector errors.
 No data/results were rewritten, model trained, schedule duplicated, or push
 performed. Scheduling files and documentation remain uncommitted pending
 the user's normal VS Code commit workflow.
+
+### 2026-12-17 — Reproducible historical data setup
+
+The owner subsequently committed and pushed the scheduling milestone as
+c4cfe28 (terminal evidence: main advanced from 64bd056 to c4cfe28).
+
+Added setup_data.py and HISTORICAL_DATA_MANIFEST.json to make the exact
+reviewed input obtainable from a fresh clone. Hugging Face metadata at
+revision fac52d9f9a3d034f8dc8db54e9303db965f6902c confirms the 2025 partition
+is 8,253,297 bytes with the same SHA-256 already enforced by analysis code.
+The manifest records provenance, attribution, license, and the pinned URL.
+
+Verification is offline by default. Downloads require --download, stream to
+a temporary file, verify length and hash, then publish without replacing an
+existing destination. Valid existing files are reused without network access;
+mismatched files are preserved and rejected. Added fixture tests for corrupt
+and incomplete content, network failure, and concurrent destination creation.
+
+Validation: all 103 tests passed (95 existing plus 8 new tests). Verified the
+existing archive without writes. Downloaded independently into an isolated
+/tmp folder and verified the recorded checksum. DuckDB read both archives
+and confirmed 3,505,561 rows each. No historical models were retrained and
+no real evaluation or published result files were rewritten. Test-suite model
+operations use fixtures. git diff --check passed.
+
+DATA_SETUP.md distinguishes dashboard inputs, historical input, test fixtures,
+and local live snapshots. It supplies fresh-clone instructions, offline
+verification, a read-only ingestion check, and limitations. Top-level package
+versions are pinned, but transitive dependencies are not a full lockfile.
+Exact raw-data reproduction of the November 26 live evaluation still requires
+the original local snapshots; new collection dates are not substitutes.
+
+Learning: a fixed source revision identifies where data came from; a checksum
+verifies the exact bytes; unit tests verify failure behavior; a real download
+checks the actual integration. Reproducible bytes do not remove sampling bias.
+These changes are local pending the user's commit workflow; no push performed.
+Next: broader live coverage/evaluation, with richer-model work planned
+separately and no tuning against already-scored historical test dates.

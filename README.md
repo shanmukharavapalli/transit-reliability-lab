@@ -116,7 +116,17 @@ collection archive.
 
 Historical analysis requires the reviewed archive at
 `data/raw/historical-review/2025.parquet`.
-See the historical data review for provenance and checksum information.
+Follow the [reproducible data setup guide](docs/DATA_SETUP.md) for fresh-clone
+instructions, pinned provenance, checksum verification, and live-data limits.
+
+```bash
+.venv/bin/python setup_data.py --download
+```
+
+This reuses a valid existing archive and refuses to overwrite a mismatched
+file. For an offline check only, omit `--download`. Data setup does not train
+or score models. The following experiment commands are separate: they fit
+models and can rewrite derived results.
 
 ```bash
 .venv/bin/python walk_forward.py

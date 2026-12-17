@@ -1,0 +1,16 @@
+{
+  "dataset": "SEPTA Regional Rail On-Time Performance Report",
+  "creator": "William Entriken",
+  "source": "https://huggingface.co/datasets/fulldecent/septa-regionalrail-otp",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "revision": "fac52d9f9a3d034f8dc8db54e9303db965f6902c",
+  "source_path": "lateness/year=2025/data_0.parquet",
+  "url": "https://huggingface.co/datasets/fulldecent/septa-regionalrail-otp/resolve/fac52d9f9a3d034f8dc8db54e9303db965f6902c/lateness/year%3D2025/data_0.parquet",
+  "local_path": "data/raw/historical-review/2025.parquet",
+  "size_bytes": 8253297,
+  "sha256": "24ff2d976b140357c47e1eb320ad2a1ecc9f3d161b4a35c5c6c8290f39dedb37",
+  "verified_on": "2026-12-17",
+  "scope": "2025 regional rail change-only reports; not verified arrivals or a Paoli-only dataset",
+  "transformations": "Downloaded file bytes are unchanged; local filename differs from upstream. Analysis filtering and derived labels are documented separately."
+}

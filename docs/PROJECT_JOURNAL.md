@@ -725,3 +725,17 @@ checks the actual integration. Reproducible bytes do not remove sampling bias.
 These changes are local pending the user's commit workflow; no push performed.
 Next: broader live coverage/evaluation, with richer-model work planned
 separately and no tuning against already-scored historical test dates.
+
+### 2026-12-17 — Added multi-date live coverage audit
+
+Added audit_live_coverage.py to discover every saved local collection date,
+measure snapshot/report coverage and gaps, split sessions at gaps over 180
+seconds, and evaluate each date with the existing frozen model and live target
+rules. It writes only the ignored data/processed/live_coverage.json report;
+it does not retrain, make network requests, or alter committed reports.
+
+Added tests for the strict 180-second boundary, numeric counting, duplicate
+timestamps, empty input, and window counts. README now documents the command.
+This is a coverage and transfer audit, not a new independent test set: dates
+can contain multiple sessions, examples overlap, and collection time is not
+verified source time.

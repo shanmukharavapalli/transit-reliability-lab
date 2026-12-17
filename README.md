@@ -146,6 +146,18 @@ Live evaluation requires locally collected snapshots:
 Generated reports are saved under `data/processed/`.
 Selected reviewed reports are committed under `docs/` for the dashboard.
 
+To audit every saved local live-collection date and evaluate each date
+separately without retraining or changing committed reports:
+
+```bash
+.venv/bin/python audit_live_coverage.py
+```
+
+The report includes snapshot/report counts, gaps over 180 seconds, continuous
+windows, eligible examples, exclusions, and persistence/model MAE by date.
+It is local and ignored by Git; it cannot reconstruct live snapshots on a
+fresh clone.
+
 ## Limitations
 
 - The historical archive omits unchanged reports, making eligible

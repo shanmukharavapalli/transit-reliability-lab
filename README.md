@@ -210,6 +210,6 @@ become successful predictions.
 The job does not retrain the model, publish results, or install a
 schedule. The computer must remain awake and connected during collection.
 
-For the macOS 3 PM / 7 PM LaunchAgent, follow the
+For the macOS 7 AM / 11 AM / 3 PM / 7 PM LaunchAgent, follow the
 [setup, verification, and disabling guide](docs/MACOS_SCHEDULING.md).
 Start with its dry-run registration test before activating real collection.

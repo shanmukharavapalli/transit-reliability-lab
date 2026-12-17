@@ -1,6 +1,7 @@
 # macOS collection schedule
 
-This is a user LaunchAgent, independent of Codex, for 3 PM and 7 PM daily.
+This is a user LaunchAgent, independent of Codex, for 7 AM, 11 AM, 3 PM, and
+7 PM daily.
 It uses the existing Projects checkout and its `.venv`, with `caffeinate -i`.
 The checked-in plist contains absolute paths for Shanmukh's Mac: launchd
 does not expand `~`, shell variables, or activate virtual environments.
@@ -73,7 +74,7 @@ launchctl print "$service"
 ```
 
 Expected: both plist checks say `OK`; `launchctl print` shows the Projects
-paths, `--dry-run`, and calendar entries for hours 15 and 19, minute 0.
+paths, `--dry-run`, and calendar entries for hours 7, 11, 15, and 19, minute 0.
 An idle service may say `state = not running`; that is normal.
 If bootstrap fails, retain its exact error and inspect before retrying.
 Do not install another label to work around an error.
@@ -120,8 +121,8 @@ launchctl print "$service"
 )
 ```
 
-Verify that `--dry-run` is absent and both calendar entries remain present.
-To test a real full session immediately, rather than waiting for 3 PM or 7 PM:
+Verify that `--dry-run` is absent and all four calendar entries remain present.
+To test a real full session immediately, rather than waiting for a scheduled time:
 
 ```bash
 launchctl kickstart -p "gui/$(id -u)/com.shanmukh.transit-collection"
@@ -194,12 +195,12 @@ exited successfully using the Projects `.venv`, 31 attempts, and 60 seconds.
 This was a direct command check, not execution through launchd.
 Subsequent user-provided terminal output verified installation and execution
 through launchd: one run, last exit code 0, correct Projects/venv paths,
-calendar triggers at 15:00 and 19:00, and the expected dry-run output.
+calendar triggers at 07:00, 11:00, 15:00, and 19:00, and the expected dry-run output.
 The user's affirmative reply to the daily-report replacement question was
 interpreted as allowing those updates.
 
 December 17 inspection confirmed production registration without `--dry-run`
-and both calendar triggers. The manually triggered December 16 test ran from
+and all four calendar triggers. The manually triggered December 16 test ran from
 19:50:10 to 20:31:22 Eastern: 31 successful snapshots, zero failed attempts,
 and evaluation exit code 0. A later launchd run on December 17 lasted from
 15:09:40 to 16:48:04: 30 successes, one DNS lookup failure on attempt 2,

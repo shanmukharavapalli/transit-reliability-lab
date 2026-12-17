@@ -739,3 +739,17 @@ timestamps, empty input, and window counts. README now documents the command.
 This is a coverage and transfer audit, not a new independent test set: dates
 can contain multiple sessions, examples overlap, and collection time is not
 verified source time.
+
+### 2026-12-17 — Expanded collection windows
+
+To build broader live coverage faster, expanded the LaunchAgent from two daily
+windows to four: 07:00, 11:00, 15:00, and 19:00 America/New_York. The user
+updated and reloaded the installed plist; `plutil` passed and launchctl showed
+all four calendar hours. Each run still uses 31 attempts at a 60-second
+interval with `caffeinate -i`.
+
+This adds time-of-day coverage rather than four independent datasets. Sessions
+can overlap in train examples, fail due to network conditions, or contain long
+gaps. Keep the Mac open and online during the windows. Documentation and the
+checked-in plist now match the four-window schedule. No model changes,
+historical result changes, or live prediction enablement.

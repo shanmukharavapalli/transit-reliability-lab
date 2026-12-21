@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "collection_date": "2026-12-19",
+  "collection_timezone": "America/New_York",
+  "snapshot_count": 36,
+  "first_collection_utc": "2026-12-19T06:25:38.216557+00:00",
+  "last_collection_utc": "2026-12-20T03:05:12.256379+00:00",
+  "model_sha256": "d9e1ad75bd66eee32b7c558f37c4af89adbc587c4e9fe0c961dfa0de21746d1a",
+  "training_start": "2025-12-01",
+  "training_end_exclusive": "2025-12-05",
+  "history_rule": "Immediately previous collected snapshot; reset after absence or gap over 180 seconds; invalid previous values treated as missing.",
+  "target_rule": "First collected report at/after 10 minutes, accepted through 12; requires uninterrupted full-window follow-up.",
+  "overall": {
+    "examples": 28,
+    "persistence_mae": 0.75,
+    "model_mae": 0.75
+  },
+  "by_train": {
+    "5878": {
+      "examples": 14,
+      "persistence_mae": 0.6428571428571429,
+      "model_mae": 0.6428571428571429
+    },
+    "9567": {
+      "examples": 14,
+      "persistence_mae": 0.8571428571428571,
+      "model_mae": 0.8571428571428571
+    }
+  },
+  "exclusions": {
+    "invalid_anchor": 28,
+    "interrupted_followup": 19,
+    "collection_ended_before_12_minutes": 33
+  },
+  "limitations": [
+    "All snapshots from one local date; may contain multiple sessions.",
+    "Overlapping examples are not independent journeys.",
+    "Historical training and live sampling differ.",
+    "Collection time is not verified source-observation time.",
+    "No retraining or historical test-set evaluation."
+  ],
+  "deployment_decision": "Automatic model predictions for live trains remain disabled."
+}

@@ -753,3 +753,25 @@ can overlap in train examples, fail due to network conditions, or contain long
 gaps. Keep the Mac open and online during the windows. Documentation and the
 checked-in plist now match the four-window schedule. No model changes,
 historical result changes, or live prediction enablement.
+
+### 2026-12-20 — Broader live evidence reports
+
+Reran the multi-date coverage audit after the expanded schedule produced more
+snapshots. The local archive now contains 10 calendar dates, 235 snapshots,
+849 Paoli/Thorndale reports, and 238 eligible live examples. These totals are
+availability counts, not independent journeys.
+
+Promoted two usable new dates into committed review reports using the existing
+frozen model and target rules:
+
+- December 17: 61 snapshots, 142 eligible examples; persistence MAE 1.0845,
+  model MAE 1.2958.
+- December 19: 36 snapshots, 28 eligible examples; persistence and model MAE
+  both 0.7500.
+
+Reports are saved under `docs/live_evaluations/2026-12-17.json` and
+`docs/live_evaluations/2026-12-19.json`. No training, model changes, automatic
+live prediction enablement, or historical test-set changes. The reports may
+combine multiple windows and overlapping examples; December 19 spans more
+than one local session and has many exclusions. These results add evidence
+about transfer, not a new independent test set.

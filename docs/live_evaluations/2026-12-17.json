@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "collection_date": "2026-12-17",
+  "collection_timezone": "America/New_York",
+  "snapshot_count": 61,
+  "first_collection_utc": "2026-12-17T20:09:41.679430+00:00",
+  "last_collection_utc": "2026-12-18T00:37:26.487379+00:00",
+  "model_sha256": "d9e1ad75bd66eee32b7c558f37c4af89adbc587c4e9fe0c961dfa0de21746d1a",
+  "training_start": "2025-12-01",
+  "training_end_exclusive": "2025-12-05",
+  "history_rule": "Immediately previous collected snapshot; reset after absence or gap over 180 seconds; invalid previous values treated as missing.",
+  "target_rule": "First collected report at/after 10 minutes, accepted through 12; requires uninterrupted full-window follow-up.",
+  "overall": {
+    "examples": 142,
+    "persistence_mae": 1.0845070422535212,
+    "model_mae": 1.295774647887324
+  },
+  "by_train": {
+    "2579": {
+      "examples": 17,
+      "persistence_mae": 0.4117647058823529,
+      "model_mae": 0.29411764705882354
+    },
+    "3531": {
+      "examples": 1,
+      "persistence_mae": 0,
+      "model_mae": 1
+    },
+    "5292": {
+      "examples": 2,
+      "persistence_mae": 0,
+      "model_mae": 1.0
+    },
+    "5294": {
+      "examples": 15,
+      "persistence_mae": 0.6,
+      "model_mae": 0.5333333333333333
+    },
+    "5352": {
+      "examples": 13,
+      "persistence_mae": 6.076923076923077,
+      "model_mae": 5.923076923076923
+    },
+    "5496": {
+      "examples": 12,
+      "persistence_mae": 1.5,
+      "model_mae": 1.4166666666666667
+    },
+    "9533": {
+      "examples": 11,
+      "persistence_mae": 0.2727272727272727,
+      "model_mae": 0.36363636363636365
+    },
+    "9535": {
+      "examples": 15,
+      "persistence_mae": 0.5333333333333333,
+      "model_mae": 1.1333333333333333
+    },
+    "9547": {
+      "examples": 17,
+      "persistence_mae": 0.9411764705882353,
+      "model_mae": 1.3529411764705883
+    },
+    "9583": {
+      "examples": 15,
+      "persistence_mae": 0,
+      "model_mae": 1.0
+    },
+    "9585": {
+      "examples": 9,
+      "persistence_mae": 0.2222222222222222,
+      "model_mae": 0.7777777777777778
+    },
+    "9593": {
+      "examples": 15,
+      "persistence_mae": 0.8,
+      "model_mae": 0.5333333333333333
+    }
+  },
+  "exclusions": {
+    "interrupted_followup": 124,
+    "collection_ended_before_12_minutes": 46
+  },
+  "limitations": [
+    "All snapshots from one local date; may contain multiple sessions.",
+    "Overlapping examples are not independent journeys.",
+    "Historical training and live sampling differ.",
+    "Collection time is not verified source-observation time.",
+    "No retraining or historical test-set evaluation."
+  ],
+  "deployment_decision": "Automatic model predictions for live trains remain disabled."
+}

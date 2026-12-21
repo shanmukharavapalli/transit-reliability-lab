@@ -24,6 +24,8 @@ Persistence predicts that the current reported delay stays unchanged.
 | Historical walk-forward development | 92,474 | 3.0084 min | 2.6952 min |
 | Historical final test: December 6–7, 2025 | 9,388 | 2.7502 min | 2.7921 min |
 | Collected live snapshots: November 26, 2026 | 58 | 1.7586 min | 1.9828 min |
+| Collected live snapshots: December 17, 2026 | 142 | 1.0845 min | 1.2958 min |
+| Collected live snapshots: December 19, 2026 | 28 | 0.7500 min | 0.7500 min |
 
 Lower MAE is better. These evaluations use different dates, sampling
 conditions, and fitted-model histories. Historical outcomes are stored
@@ -31,6 +33,12 @@ updates 8–12 minutes later; live outcomes use a 10–12-minute snapshot
 target. Scores across these rows are not directly comparable.
 
 Automatic model predictions for live trains remain disabled.
+
+The December 17 and December 19 live reports are committed for review under
+[docs/live_evaluations](docs/live_evaluations). They combine all saved local
+snapshots for each Eastern calendar date and may contain multiple collection
+windows. They are additional observational evidence, not independent test
+sets or proof that the model generalizes.
 
 ## Historical experiments
 
